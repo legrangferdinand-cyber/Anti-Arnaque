@@ -60,6 +60,25 @@ Le **contrat d'analyse** est résumé dans [`docs/API_CONTRACT.md`](docs/API_CON
 Le branchement du **modèle TFLite** est décrit dans [`docs/MODELE_IA.md`](docs/MODELE_IA.md).
 Le branchement **Firebase** est décrit dans [`docs/INTEGRATION_FIREBASE.md`](docs/INTEGRATION_FIREBASE.md).
 
+## Backend Flask
+
+Le dossier [`backend/`](backend/README.md) contient l'API utilisée par l'application :
+analyse explicable (`POST /api/analyze`), réception des signalements anonymisés
+(`POST /api/reports`) et statistiques agrégées. Installation et configuration :
+voir [`backend/README.md`](backend/README.md).
+
+```bash
+cd backend
+python -m venv .venv
+# Windows : .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python app.py            # écoute sur 0.0.0.0:5000
+pytest -q                # nécessite requirements-dev.txt
+```
+
+Depuis l'émulateur Android, saisir `http://10.0.2.2:5000` dans
+**Signalements → Configurer le serveur**.
+
 ## Éthique et vie privée
 
 - L'analyse heuristique se fait **entièrement sur l'appareil**.

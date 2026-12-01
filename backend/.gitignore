@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environnement et secrets
+.env
+
+# Données locales (base SQLite, sauvegardes WAL)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Outils
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
