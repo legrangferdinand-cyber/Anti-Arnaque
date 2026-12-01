@@ -1,5 +1,16 @@
-# Dépendances d'exécution du backend Anti-Arnaque.
-# Installation : pip install -r requirements.txt
+# Dépendances backend AntiArnaque (à installer quand l'implémentation démarre)
+# Python 3.10+
+
+# API
 Flask>=3.1,<4
 python-dotenv>=1.0,<2
+
+# IA / classification (CDC §8)
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+
+# Signalements collectifs / Firestore (CDC §7, §10.2) - à confirmer par l'équipe
+firebase-admin>=6.0,<7
+
+# Serveur WSGI (déploiement/démo)
 waitress>=3.0,<4

@@ -1,160 +1,127 @@
-# Backend Anti-Arnaque (Flask)
+# Backend AntiArnaque — squelette (réinitialisé)
 
-API utilisée par l'application Android Anti-Arnaque. Elle respecte le contrat
-[`docs/API_CONTRACT.md`](../docs/API_CONTRACT.md) :
+Ce dossier a été **réinitialisé sans implémentation** sur la branche `feature/initialisation_backend`, conformément au cahier des charges.  
+Il contient uniquement la structure, les dépendances déclarées et la répartition des tâches.
 
-| Méthode | Route | Rôle |
-| --- | --- | --- |
-| `GET` | `/health` | État du service et moteur actif |
-| `POST` | `/api/analyze` | Score de risque, verdict, explications et signaux |
-| `POST` | `/api/reports` | Réception d'un signalement **anonymisé** |
-| `GET` | `/api/reports/stats` | Agrégats anonymes (total, doublons, score moyen) |
+## Références
 
-Le message brut **n'est jamais stocké ni journalisé**. Seule son empreinte
-SHA-256 est enregistrée pour les signalements.
+- **Cahier des charges** : `Cahier_des_charges_AntiArnaque.pdf` (racine du dépôt)
+- **Contrat API existant (frontend Android)** : `docs/API_CONTRACT.md`
+- **Notes modèle IA** : `docs/MODELE_IA.md`
 
-## Structure
+> **Point d'alignement important** : le CDC propose `POST /api/analyser`, `POST /api/signalements`, `GET /api/conseils` avec `classification`/`score_risque`/`explication`.  
+> Le frontend Android actuel consomme `POST /api/analyze`, `POST /api/reports` avec `score`/`label`/`risk_level`/`reasons`/`signals`/`engine` (voir `docs/API_CONTRACT.md`).  
+> **L'équipe doit figer un contrat unique avant l'implémentation** (adapter le backend au contrat existant, ou faire évoluer le frontend avec accord explicite).
 
-```
+## Structure cible
+
+```text
 backend/
-├── app.py                  Point d'entrée (python app.py)
+├── app.py                  # Entrée serveur (WSGI/dev)
+├── requirements.txt        # Dépendances runtime
+├── requirements-dev.txt    # Dépendances test/dev
+├── .env.example            # Variables d'environnement (sans secrets)
 ├── antiarnaque/
-│   ├── __init__.py         Factory Flask, gestion d'erreurs JSON
-│   ├── api.py              Routes HTTP
-│   ├── analyzer.py         Heuristique explicable + modèle ML optionnel
-│   ├── config.py           Configuration via variables d'environnement
-│   └── storage.py          SQLite (signalements + statistiques)
-├── tests/                  Tests pytest
-├── requirements.txt        Dépendances d'exécution
-├── requirements-dev.txt    Dépendances de test
-└── requirements-ml.txt     Dépendances optionnelles scikit-learn
+│   ├── __init__.py         # Factory Flask create_app()
+│   ├── config.py           # Chargement config/env
+│   ├── api.py              # Routes REST / validation / erreurs
+│   ├── analyzer.py         # Chargement modèle + prédiction + explications
+│   └── storage.py          # Signalements Firestore / persistance
+├── tests/                  # Tests pytest
+├── models/                 # Artefacts ML exportés (joblib) - non commités si lourds/sensibles
+└── data/                   # Données runtime locales (ignorées)
 ```
 
-## Installation
+## Répartition des tâches — 3 programmeurs backend
 
-Prérequis : Python 3.10 ou plus récent (testé avec 3.13).
+### Programmeur A — API Flask & intégration
 
-### Windows (PowerShell)
+**Objectif** : exposer une API REST stable, validée, documentée, consommable par l'app Android.
 
-```powershell
+| Priorité | Tâche | Détail / critère d'acceptation |
+|---|---|---|
+| Haute | Initialiser la factory Flask | `create_app()` dans `antiarnaque/__init__.py`, configuration via `config.py`, point d'entrée `app.py`. |
+| Haute | Configuration & environnement | Charger `.env` (`HOST`, `PORT`, `DEBUG`, limites, chemins modèle/Firebase). Aucune valeur secrète en dur. |
+| Haute | Endpoint santé | `GET /api/health` retourne l'état du service (et état modèle si possible). |
+| Haute | Endpoint analyse | `POST /api/analyser` ou `/api/analyze` (contrat figé) : valider JSON, champ `message`, texte non vide, taille max, appeler l'analyseur, retourner réponse conforme. |
+| Haute | Gestion des erreurs | Réponses JSON propres pour 400/404/405/413/500 ; pas de stack trace exposée ; logs serveur utiles. |
+| Moyenne | Endpoint conseils | `GET /api/conseils` : renvoyer une liste statique/versionnée de conseils de prévention (CDC EF-09). |
+| Haute | Intégration Android | Tester avec l'émulateur Android (`10.0.2.2`), documenter l'URL, CORS/headers si nécessaire, format exact attendu par Retrofit/Gson. |
+| Moyenne | Documentation API | Mettre à jour `docs/API_CONTRACT.md` ou fournir un contrat final; exemples curl/Postman. |
+| Moyenne | Tests API | Tests pytest des routes (cas valide, message vide, JSON invalide, taille excessive, erreur analyseur). |
+
+**Livrables** : `app.py`, `antiarnaque/__init__.py`, `antiarnaque/config.py`, `antiarnaque/api.py`, tests routes, doc contrat.
+
+### Programmeur B — IA / classification SMS
+
+**Objectif** : fournir un classifieur SPAM/HAM fiable, évalué, explicable et intégrable au backend.
+
+| Priorité | Tâche | Détail / critère d'acceptation |
+|---|---|---|
+| Haute | Préparer le dataset | Dataset public SMS spam documenté (licence/provenance). Compléments synthétiques locaux clairement identifiés. Ne pas committer de données sensibles. |
+| Haute | Prétraitement | Nettoyage texte sans supprimer les signaux utiles (URL, montants, mots de pression). Pipeline reproductible. |
+| Haute | Entraînement modèle | Pipeline `TF-IDF + MultinomialNB` (CDC §8.2). Split train/test sans fuite. Sauvegarder le pipeline complet avec `joblib`. |
+| Haute | Évaluation | Rapport avec accuracy, précision, rappel, F1, matrice de confusion. Analyse spécifique des faux négatifs (SPAM classé HAM). Pas de seuils inventés avant mesure. |
+| Haute | Module d'inférence | `analyzer.py` : charger le modèle, prédire SPAM/HAM, produire un score indicatif (0-1 ou 0-100 selon contrat). Gérer modèle absent/illisible proprement. |
+| Haute | Explicabilité | Combiner signaux transparents (PIN/OTP, gain, urgence, URL, Mobile Money, etc.) et sortie modèle. Ne jamais présenter une règle comme preuve certaine. |
+| Moyenne | Calibration/qualité score | Vérifier le comportement du score/probabilité; calibrer si nécessaire; documenter la signification du score. |
+| Moyenne | Versionnement modèle | Convention de nommage, métadonnées (date, dataset, métriques), script `train.py`/notebook reproductible. |
+| Moyenne | Tests IA | Tests unitaires du prétraitement, du format de sortie, du chargement modèle; cas SPAM/HAM connus sur jeu de test contrôlé. |
+
+**Livrables** : script/notebook d'entraînement, rapport de métriques, `models/` (ou artefact livré), `antiarnaque/analyzer.py`, tests.
+
+### Programmeur C — Signalements, données & qualité
+
+**Objectif** : gérer les signalements collectifs de façon sécurisée, confidentielle et robuste.
+
+| Priorité | Tâche | Détail / critère d'acceptation |
+|---|---|---|
+| Haute | Modèle de signalement | Définir les champs retenus (CDC §10.2) : hash/texte masqué, motif, score, date, statut, identifiant technique optionnel. Minimiser les données personnelles. |
+| Haute | Endpoint signalements | `POST /api/signalements` ou `/api/reports` : validation stricte, acceptation du hash SHA-256 si contrat existant, stockage réussi = réponse 2xx. |
+| Haute | Intégration Firestore | Initialiser Firebase Admin SDK via credentials hors dépôt. Règles de sécurité Firestore documentées (pas d'accès non autorisé). |
+| Moyenne | Mode dégradé | Stratégie si Firestore/réseau indisponible : file locale, retry, ou réponse explicite. À valider avec l'équipe. |
+| Moyenne | Consultation/stats | Endpoint/modération interne ou `GET /api/reports/stats` si retenu; accès protégé si exposé. Pas de fuite de données. |
+| Haute | Sécurité & confidentialité | Aucune clé privée dans Git, pas de PIN/mot de passe/OTP stocké, validation taille/format, journalisation sans message brut. |
+| Haute | Tests stockage | Tests pytest avec Firestore mocké/émulé; cas hash invalide, score invalide, doublon, indisponibilité. |
+| Moyenne | Déploiement | Procédure d'exécution locale, Waitress/Gunicorn selon cible, variables d'environnement, checklist HTTPS pour production/démo distante. |
+| Moyenne | Qualité projet | `.gitignore`, structure propre, commandes de test, revue des dépendances, README de lancement. |
+
+**Livrables** : `antiarnaque/storage.py`, intégration Firebase, tests signalements, doc déploiement/sécurité.
+
+## Dépendances entre tâches
+
+| Dépendance | Impact |
+|---|---|
+| Contrat API figé (A + équipe) | B et C doivent retourner/stocker des champs compatibles avec Android. |
+| Format sortie analyseur (B) | A l'expose directement dans la route d'analyse. |
+| Format signalement (C + Android) | Détermine validation API et stockage Firestore. |
+| Credentials Firebase (C) | Nécessaires seulement pour l'intégration réelle; mocker en test. |
+| Modèle `.joblib` (B) | A/C peuvent travailler avec un analyseur mock tant que le modèle n'est pas prêt. |
+
+## Plan de démarrage recommandé
+
+1. **Tous** : valider le contrat API final (noms de routes + champs JSON + codes erreur).
+2. **A** : créer l'app Flask vide avec `/api/health` et validation JSON.
+3. **B** : préparer dataset et script d'entraînement; fournir un premier modèle ou un mock.
+4. **C** : définir le schéma Firestore/signalement et les règles de sécurité.
+5. **A+B+C** : intégrer analyse + signalements, puis tests end-to-end avec l'app Android.
+
+## Commandes (quand l'implémentation commencera)
+
+```bash
 cd backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app.py
-```
-
-Si PowerShell bloque l'activation du venv :
-`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
-
-### Linux / macOS
-
-```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
-```
-
-Le serveur écoute sur `0.0.0.0:5000` (accessible depuis l'émulateur Android via
-`http://10.0.2.2:5000`). La base SQLite `data/reports.db` est créée au démarrage.
-
-## Configuration
-
-Copier `.env.example` en `.env` (facultatif, des valeurs par défaut existent) :
-
-| Variable | Défaut | Description |
-| --- | --- | --- |
-| `HOST` | `0.0.0.0` | Interface d'écoute |
-| `PORT` | `5000` | Port HTTP |
-| `FLASK_DEBUG` | `0` | `1` active le rechargement automatique |
-| `DATABASE_PATH` | `data/reports.db` | Base SQLite (relatif au dossier `backend/`) |
-| `ANALYSIS_ENGINE` | `auto` | `auto`, `heuristic` ou `ml` |
-| `MODEL_PATH` | vide (désactivé) | Modèle scikit-learn optionnel |
-| `ENGINE_NAME` | vide | Nom du moteur renvoyé dans `engine` |
-| `MAX_MESSAGE_LENGTH` | `5000` | Longueur maximale d'un message |
-
-## Exemples d'appels
-
-```bash
-curl http://localhost:5000/health
-
-curl -X POST http://localhost:5000/api/analyze \
-  -H "Content-Type: application/json" \
-  -d "{\"message\":\"Félicitations, vous avez gagné ! Envoyez le code de validation.\"}"
-
-curl -X POST http://localhost:5000/api/reports \
-  -H "Content-Type: application/json" \
-  -d "{\"message_hash\":\"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\",\"score\":0.93,\"reason\":\"Promesse de gain inhabituelle\",\"timestamp\":1763920000000}"
-```
-
-Réponse de `/api/analyze` :
-
-```json
-{
-  "score": 0.79,
-  "label": "spam",
-  "risk_level": "ELEVE",
-  "reasons": ["Promesse de gain ou de récompense inhabituelle", "..."],
-  "signals": ["gagn", "code de validation recu"],
-  "engine": "heuristique-backend"
-}
-```
-
-Un score en pourcentage (`0–100`) est accepté pour les signalements et converti
-automatiquement, comme côté Android.
-
-## Moteur d'analyse
-
-- **Heuristique (défaut)** : portage des règles du client Android
-  (`HeuristicSmsAnalyzer`), avec les mêmes seuils (`< 0,40` faible,
-  `0,40–0,74` moyen, `≥ 0,75` élevé). Il renvoie des raisons lisibles et les
-  mots-clés détectés, sans dépendance lourde.
-- **Modèle ML (optionnel)** : entraîner un classifieur binaire scikit-learn
-  exposant `predict_proba`, l'exporter avec `joblib`, puis installer
-  `requirements-ml.txt` et définir `MODEL_PATH`. Avec `ANALYSIS_ENGINE=auto`,
-  tout modèle absent ou illisible provoque un repli automatique sur
-  l'heuristique (un avertissement est journalisé).
-
-```powershell
-pip install -r requirements-ml.txt
-# Exemple d'export depuis un notebook :
-# import joblib; joblib.dump(pipeline, "models/spam_model.joblib")
-```
-
-Le rapport d'évaluation (accuracy, précision, rappel, F1, matrice de confusion)
-reste attendu de la branche ML — voir [`docs/MODELE_IA.md`](../docs/MODELE_IA.md).
-
-## Tests
-
-```bash
+# Windows: .\.venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
 pip install -r requirements-dev.txt
+cp .env.example .env  # puis adapter
+python app.py
 pytest -q
 ```
 
-Les tests utilisent une base SQLite temporaire et ne touchent pas `data/`.
+## Règles d'équipe
 
-## Déploiement
-
-Serveur WSGI compatible Windows et Linux :
-
-```bash
-waitress-serve --host 0.0.0.0 --port 5000 app:app
-```
-
-Pour une exposition sur Internet :
-
-- passer derrière HTTPS (reverse proxy Caddy/Nginx) ;
-- ajouter une authentification ou une limitation de débit sur `/api/reports`
-  (le contrat actuel n'en impose pas) ;
-- restreindre `/api/reports/stats` aux administrateurs ;
-- sauvegarder uniquement `data/reports.db` (données déjà anonymisées).
-
-## Vie privée
-
-- Aucun message brut n'est écrit sur disque ni dans les logs.
-- L'analyse est éphémère : seule la réponse est renvoyée au client.
-- Les signalements contiennent une empreinte SHA-256, un score, un motif et un
-  horodatage — jamais de numéro de téléphone ni de contenu.
-- Les réponses `/api/*` sont marquées `Cache-Control: no-store`.
+- Pas de secrets, pas de `.env`, pas de clés Firebase dans Git.
+- Une branche par fonctionnalité, commits explicites, PR relue.
+- Ne pas présenter un résultat HAM comme garantie de sécurité.
+- Ne pas stocker de PIN, mot de passe, OTP ou données personnelles inutiles.

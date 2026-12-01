@@ -7,15 +7,21 @@ venv/
 
 # Environnement et secrets
 .env
+.env.*
+!.env.example
 
-# Données locales (base SQLite, sauvegardes WAL)
+# Données locales / runtime
 data/
 *.db
 *.db-wal
 *.db-shm
 *.sqlite3
 
-# Outils
+# Modèles / artefacts ML (à versionner seulement si validés)
+models/*.joblib
+models/*.pkl
+
+# Outils / tests
 .pytest_cache/
 .coverage
 htmlcov/
