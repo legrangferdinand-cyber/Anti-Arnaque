@@ -5,7 +5,7 @@ l'utilisateur colle un message, obtient un **score de risque** et une **explicat
 consulte son **historique**, participe aux **signalements collectifs** et lit des
 **conseils de sécurité**.
 
-> Branche `frontend-etoundi` : écran d'accueil ajouté comme première interface,
+> Branche `frontend-home` : écran d'accueil ajouté comme première interface,
 > avec accès rapides et indicateurs locaux. L'onglet Conseils est conservé mais
 > volontairement vide. Le reste de l'interface, la persistance SQLite, l'abstraction
 > d'analyse et le client de signalements restent sur `frontend` (voir
@@ -25,9 +25,9 @@ consulte son **historique**, participe aux **signalements collectifs** et lit de
 
 ## Ouvrir dans Android Studio
 
-1. Cloner le dépôt puis checkout la branche `frontend-etoundi` :
+1. Cloner le dépôt puis checkout la branche `frontend-home` :
    ```bash
-   git checkout frontend-etoundi
+   git checkout frontend-home
    ```
 2. Ouvrir **le dossier racine** `Anti-Arnaque` dans Android Studio (pas le dossier `app`).
 3. Laisser Android Studio télécharger les dépendances Gradle (wrapper 9.6.0, AGP 9.5.1).
