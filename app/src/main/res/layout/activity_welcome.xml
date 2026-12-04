@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EAF2FF"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <!-- NOM DE L'APPLICATION -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ensemble, disons STOP aux arnaques !"
+            android:textColor="#062653"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginTop="35dp"/>
+
+        <!-- IMAGE DE PROTECTION -->
+
+        <ImageView
+            android:id="@+id/imageProtection"
+            android:layout_width="1432dp"
+            android:layout_height="250dp"
+            android:layout_marginTop="30dp"
+            android:contentDescription="Protection numérique"
+            android:scaleType="fitCenter"
+            android:src="@drawable/protection_phone" />
+
+        <!-- TITRE PRINCIPAL -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bienvenue dans Anti-Arnaque"
+            android:textColor="#062653"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="25dp"/>
+
+        <!-- DESCRIPTION -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nous sommes convaincus qu'un monde numérique plus sûr est possible. Avec ANTI-ARNAQUE, détectez les messages frauduleux, identifiez les tentatives d'escroquerie et protégez vos informations personnelles. Votre sécurité est notre engagement !"
+            android:textColor="#52647C"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:lineSpacingExtra="6dp"
+            android:layout_marginTop="20dp"/>
+
+        <!-- BOUTON COMMENCER -->
+
+        <Button
+            android:id="@+id/btnCommencer"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="COMMENCER"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:backgroundTint="#062653"
+            android:layout_marginTop="40dp"/>
+
+        <!-- SIGNATURE -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ANTI-ARNAQUE : LA SÉCURITÉ AVANT TOUT"
+            android:textColor="#008F83"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="30dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -13,16 +13,22 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AntiArnaque">
 
+        <!-- Ancienne page d'accueil -->
         <activity
-            android:name=".ui.SplashActivity"
-            android:exported="true"
-            android:theme="@style/Theme.AntiArnaque.Splash">
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- Nouvelle page de bienvenue -->
+        <activity
+            android:name=".WelcomeActivity"
+            android:exported="true">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
 
+        </activity>
         <activity
             android:name=".ui.MainActivity"
             android:exported="false" />
