@@ -11,4 +11,9 @@ captures
 *.apk
 *.aab
 *.jks
+*.pdf
 google-services.json
+
+# Fichiers de documentation à ne pas versionner
+/Cahier_des_charges_AntiArnaque.pdf
+/backend/Cahier_des_charges_AntiArnaque.pdf
