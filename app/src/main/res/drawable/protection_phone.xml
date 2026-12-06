@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Illustration de bienvenue : téléphone protégé par un bouclier. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Corps du téléphone -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M60,24 h80 v152 h-80 z" />
+
+    <!-- Écran -->
+    <path
+        android:fillColor="@color/background"
+        android:pathData="M68,44 h64 v112 h-64 z" />
+
+    <!-- Haut-parleur -->
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M88,32 h24 v5 h-24 z" />
+
+    <!-- Bouton d'accueil -->
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M94,166 h12 v4 h-12 z" />
+
+    <!-- Bouclier de protection -->
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M100,62 L130,73 V98 C130,117 117,130 100,137 C83,130 70,117 70,98 V73 Z" />
+
+    <!-- Coche du bouclier -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M89,98 L97,106 L113,87 L118,92 L97,116 L84,103 Z" />
+</vector>

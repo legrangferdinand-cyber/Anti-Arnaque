@@ -13,14 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AntiArnaque">
 
-        <!-- Ancienne page d'accueil -->
+        <!-- Page de bienvenue -->
         <activity
-            android:name=".MainActivity"
-            android:exported="false" />
-
-        <!-- Nouvelle page de bienvenue -->
-        <activity
-            android:name=".WelcomeActivity"
+            android:name=".ui.WelcomeActivity"
             android:exported="true">
 
             <intent-filter>
