@@ -1,14 +1,10 @@
-"""Factory Flask du backend AntiArnaque.
-
-A1 : squelette uniquement (factory + configuration). Les routes métier
-(`/api/health`, `/api/analyze`, `/api/reports`, `/api/conseils`) et la gestion
-d'erreurs JSON arrivent dans les étapes suivantes.
-"""
+"""Factory Flask du backend AntiArnaque."""
 
 from __future__ import annotations
 
 from flask import Flask
 
+from .api import api_bp, register_error_handlers
 from .config import Config, validate_config
 
 __version__ = Config.APP_VERSION
@@ -30,5 +26,8 @@ def create_app(config_overrides: dict | None = None) -> Flask:
 
     # Les réponses JSON doivent conserver les accents (ex. "élevé").
     app.json.ensure_ascii = False
+
+    app.register_blueprint(api_bp)
+    register_error_handlers(app)
 
     return app
