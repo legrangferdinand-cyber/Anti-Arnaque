@@ -1,9 +1,126 @@
-"""Analyse IA des SMS.
+"""Analyse heuristique temporaire des SMS.
 
-TODO (Programmeur B): implémenter le pipeline de classification.
-- Prétraitement texte
-- Chargement modèle TF-IDF + Multinomial Naive Bayes (joblib)
-- Prédiction SPAM/HAM + score 0-100 ou 0-1 selon contrat
-- Explications/indices (règles transparentes + sortie modèle)
-- Gestion des erreurs et mode indisponible
+Implémentation minimale et déterministe, utilisée par A3 en attendant le
+pipeline TF-IDF + MultinomialNB du programmeur B. Le message est traité en
+mémoire uniquement : il n'est ni stocké ni journalisé en clair.
 """
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+ENGINE_NAME = "heuristique"
+
+# Un score >= ce seuil classe le message comme spam.
+SPAM_THRESHOLD = 0.45
+
+# Motifs transparents : (regex, poids, explication, signal).
+_RULES: tuple[tuple[re.Pattern[str], float, str, str], ...] = (
+    (
+        re.compile(r"\b(?:gagn\w*|gain|récompense|prix|jackpot|loterie)\b"),
+        0.30,
+        "Promesse de gain ou de récompense inhabituelle",
+        "gain",
+    ),
+    (
+        re.compile(r"\b(?:code|otp|pin|mot de passe|code confidentiel)\b"),
+        0.35,
+        "Demande de code confidentiel / OTP",
+        "code confidentiel",
+    ),
+    (
+        re.compile(
+            r"\b(?:urgent|urgente|immédiatement|immediatement|vite|dernière chance|expire|expiration)\b"
+        ),
+        0.20,
+        "Pressions temporelles ou urgence inhabituelle",
+        "urgence",
+    ),
+    (
+        re.compile(r"(?:https?://|www\.|bit\.ly|\blien\b|\bcliquez\b)"),
+        0.15,
+        "Lien ou invitation à cliquer non sollicitée",
+        "lien",
+    ),
+    (
+        re.compile(
+            r"\b(?:compte bloqué|bloqué|suspendu|vérifiez votre compte|mise à jour)\b"
+        ),
+        0.25,
+        "Prétexte de compte bloqué ou de vérification",
+        "compte",
+    ),
+    (
+        re.compile(r"(?:fcfa|mobile money|paiement|virement|€|\$)"),
+        0.20,
+        "Demande de paiement ou de transfert d'argent",
+        "argent",
+    ),
+    (
+        re.compile(r"\bfélicitations?\b"),
+        0.15,
+        "Formule de félicitations inhabituelle",
+        "félicitations",
+    ),
+    (
+        re.compile(r"\b(?:offre|gratuit|promotion|remise)\b"),
+        0.10,
+        "Offre ou promotion inhabituelle",
+        "offre",
+    ),
+)
+
+_NO_SIGNAL_REASON = "Aucun signal suspect détecté par l'analyse heuristique."
+
+
+def risk_level_for_score(score: float) -> str:
+    """Applique les seuils identiques à `RiskLevel.fromScore()` (Android)."""
+    if not 0.0 <= score <= 1.0:
+        raise ValueError("Le score doit être compris entre 0.0 et 1.0.")
+    if score < 0.40:
+        return "FAIBLE"
+    if score < 0.75:
+        return "MOYEN"
+    return "ELEVE"
+
+
+def active_engine_name(configured_engine: str = "auto") -> str:
+    """Renvoie le moteur réellement utilisé.
+
+    Tant que le modèle de B n'est pas livré, le mode `ml` replie sur
+    l'heuristique. Le nom renvoyé reste conforme au contrat (<= 64 caractères).
+    """
+    del configured_engine  # réservé au futur moteur ML
+    return ENGINE_NAME
+
+
+def analyze_message(message: str) -> dict[str, Any]:
+    """Analyse un message et renvoie une réponse conforme au contrat v1."""
+    text = message.lower()
+
+    score = 0.0
+    reasons: list[str] = []
+    signals: list[str] = []
+
+    for pattern, weight, reason, signal in _RULES:
+        if pattern.search(text):
+            score += weight
+            if reason not in reasons:
+                reasons.append(reason)
+            if signal not in signals:
+                signals.append(signal)
+
+    score = round(min(score, 1.0), 4)
+
+    if not reasons:
+        reasons.append(_NO_SIGNAL_REASON)
+
+    return {
+        "score": score,
+        "label": "spam" if score >= SPAM_THRESHOLD else "legit",
+        "risk_level": risk_level_for_score(score),
+        "reasons": [reason[:300] for reason in reasons[:10]],
+        "signals": signals[:10],
+        "engine": ENGINE_NAME,
+    }

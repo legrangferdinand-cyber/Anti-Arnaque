@@ -7,11 +7,16 @@ from typing import Any
 from flask import Blueprint, Flask, Response, current_app, jsonify, request
 from werkzeug.exceptions import HTTPException, MethodNotAllowed
 
+from .analyzer import active_engine_name, analyze_message
+
 api_bp = Blueprint("api", __name__, url_prefix="/api")
 
+# Routes dont les réponses ne doivent jamais être mises en cache.
+_NO_STORE_PATHS = frozenset({"/api/analyze", "/api/reports"})
+
 # Codes et messages des erreurs HTTP gérées globalement.
-# Les erreurs métier (message vide, hash invalide, etc.) seront renvoyées
-# explicitement par leurs routes respectives avec le même format.
+# Les erreurs métier (message vide, hash invalide, etc.) sont renvoyées
+# explicitement par leurs routes avec le même format.
 _HTTP_ERRORS: dict[int, tuple[str, str]] = {
     400: ("invalid_json", "Le corps de la requête doit être un objet JSON valide."),
     404: ("not_found", "La route demandée n'existe pas."),
@@ -50,21 +55,62 @@ def error_response(
     )
 
 
+def _no_store(response: Response) -> Response:
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @api_bp.get("/health")
 def health() -> Response:
     """Vérifie que l'API répond et expose la version du contrat."""
-    response = json_response(
-        {
-            "status": "ok",
-            "version": current_app.config["APP_VERSION"],
-            "contract_version": current_app.config["CONTRACT_VERSION"],
-            # A2 : aucun analyseur n'est encore branché. A3 renseignera le
-            # moteur réellement actif (heuristique ou TF-IDF + Naive Bayes).
-            "engine": None,
-        }
+    return _no_store(
+        json_response(
+            {
+                "status": "ok",
+                "version": current_app.config["APP_VERSION"],
+                "contract_version": current_app.config["CONTRACT_VERSION"],
+                "engine": active_engine_name(
+                    current_app.config.get("ANALYSIS_ENGINE", "auto")
+                ),
+            }
+        )
     )
-    response.headers["Cache-Control"] = "no-store"
-    return response
+
+
+def _analyze_error(message: str, code: str, status: int) -> Response:
+    """Erreur de validation de /api/analyze, avec en-tête de cache du contrat."""
+    return _no_store(error_response(message, code, status))
+
+
+@api_bp.post("/analyze")
+def analyze() -> Response:
+    """Analyse un SMS et renvoie un score indicatif au format contrat."""
+    payload = request.get_json(silent=False)
+
+    if not isinstance(payload, dict):
+        return _analyze_error(
+            "Le corps de la requête doit être un objet JSON valide.",
+            "invalid_json",
+            400,
+        )
+
+    message = payload.get("message")
+    if not isinstance(message, str) or not message.strip():
+        return _analyze_error(
+            "Le champ 'message' est obligatoire et ne doit pas être vide.",
+            "invalid_message",
+            400,
+        )
+
+    max_length = int(current_app.config["MAX_MESSAGE_LENGTH"])
+    if len(message) > max_length:
+        return _analyze_error(
+            f"Le message dépasse la longueur maximale de {max_length} caractères.",
+            "message_too_long",
+            400,
+        )
+
+    return _no_store(json_response(analyze_message(message)))
 
 
 def _handle_http_exception(error: HTTPException) -> Response:
@@ -78,6 +124,8 @@ def _handle_http_exception(error: HTTPException) -> Response:
         current_app.logger.error("Erreur HTTP %s sur %s", status, request.path)
 
     response = error_response(message, code, status)
+    if request.path in _NO_STORE_PATHS:
+        _no_store(response)
     if isinstance(error, MethodNotAllowed) and error.valid_methods:
         response.headers["Allow"] = ", ".join(error.valid_methods)
     return response

@@ -20,6 +20,6 @@ def test_health_returns_contract_response():
         "status": "ok",
         "version": __version__,
         "contract_version": "1.0",
-        "engine": None,
+        "engine": "heuristique",
     }
     assert "error" not in payload
