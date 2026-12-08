@@ -28,7 +28,7 @@
 
         <ImageView
             android:id="@+id/imageProtection"
-            android:layout_width="1432dp"
+            android:layout_width="match_parent"
             android:layout_height="250dp"
             android:layout_marginTop="30dp"
             android:contentDescription="Protection numérique"
