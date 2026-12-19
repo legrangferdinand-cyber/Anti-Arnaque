@@ -63,17 +63,19 @@ Le branchement **Firebase** est décrit dans [`docs/INTEGRATION_FIREBASE.md`](do
 ## Backend Flask
 
 Le dossier [`backend/`](backend/README.md) contient l'API utilisée par l'application :
-analyse explicable (`POST /api/analyze`), réception des signalements anonymisés
-(`POST /api/reports`) et statistiques agrégées. Installation et configuration :
-voir [`backend/README.md`](backend/README.md).
+`GET /api/health`, analyse explicable (`POST /api/analyze`), réception des
+signalements anonymisés (`POST /api/reports`) et conseils de prévention
+(`GET /api/conseils`). Installation et configuration : voir
+[`backend/README.md`](backend/README.md).
 
 ```bash
 cd backend
 python -m venv .venv
 # Windows : .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
+cp .env.example .env     # puis adapter si besoin
 python app.py            # écoute sur 0.0.0.0:5000
-pytest -q                # nécessite requirements-dev.txt
+pytest -q
 ```
 
 Depuis l'émulateur Android, saisir `http://10.0.2.2:5000` dans
