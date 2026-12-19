@@ -6,6 +6,7 @@ from flask import Flask
 
 from .api import api_bp, register_error_handlers
 from .config import Config, validate_config
+from .storage import InMemoryReportStorage
 
 __version__ = Config.APP_VERSION
 
@@ -29,5 +30,8 @@ def create_app(config_overrides: dict | None = None) -> Flask:
 
     app.register_blueprint(api_bp)
     register_error_handlers(app)
+
+    # Stockage de développement ; C branchera Firestore via cette extension.
+    app.extensions["report_storage"] = InMemoryReportStorage()
 
     return app

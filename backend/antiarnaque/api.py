@@ -2,17 +2,25 @@
 
 from __future__ import annotations
 
+import re
+import time
 from typing import Any
 
 from flask import Blueprint, Flask, Response, current_app, jsonify, request
 from werkzeug.exceptions import HTTPException, MethodNotAllowed
 
 from .analyzer import active_engine_name, analyze_message
+from .storage import Report
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
 
 # Routes dont les réponses ne doivent jamais être mises en cache.
 _NO_STORE_PATHS = frozenset({"/api/analyze", "/api/reports"})
+
+# Champs de message brut interdits dans un signalement.
+_FORBIDDEN_RAW_FIELDS = frozenset({"message", "texte", "text", "content"})
+
+_SHA256_HEX = re.compile(r"[0-9a-fA-F]{64}")
 
 # Codes et messages des erreurs HTTP gérées globalement.
 # Les erreurs métier (message vide, hash invalide, etc.) sont renvoyées
@@ -111,6 +119,85 @@ def analyze() -> Response:
         )
 
     return _no_store(json_response(analyze_message(message)))
+
+
+def _report_error(message: str, code: str, status: int) -> Response:
+    """Erreur de validation de /api/reports, avec en-tête de cache du contrat."""
+    return _no_store(error_response(message, code, status))
+
+
+@api_bp.post("/reports")
+def create_report() -> Response:
+    """Reçoit un signalement anonymisé et renvoie son identifiant."""
+    payload = request.get_json(silent=False)
+
+    if not isinstance(payload, dict):
+        return _report_error(
+            "Le corps de la requête doit être un objet JSON valide.",
+            "invalid_json",
+            400,
+        )
+
+    # Vérifié en premier pour ne jamais journaliser ni manipuler un message brut.
+    if _FORBIDDEN_RAW_FIELDS.intersection(payload):
+        return _report_error(
+            "Le signalement ne doit pas contenir de message brut.",
+            "raw_message_forbidden",
+            400,
+        )
+
+    message_hash = payload.get("message_hash")
+    if not isinstance(message_hash, str) or not _SHA256_HEX.fullmatch(message_hash):
+        return _report_error(
+            "Le champ 'message_hash' doit être une empreinte SHA-256 hexadécimale de 64 caractères.",
+            "invalid_hash",
+            400,
+        )
+
+    score = payload.get("score")
+    if (
+        isinstance(score, bool)
+        or not isinstance(score, (int, float))
+        or not 0.0 <= score <= 1.0
+    ):
+        return _report_error(
+            "Le champ 'score' doit être un nombre entre 0.0 et 1.0.",
+            "invalid_score",
+            400,
+        )
+
+    reason = payload.get("reason", "")
+    if not isinstance(reason, str) or len(reason) > 300:
+        return _report_error(
+            "Le champ 'reason' doit être une chaîne de 300 caractères maximum.",
+            "invalid_reason",
+            400,
+        )
+
+    if "timestamp" not in payload:
+        timestamp = int(time.time() * 1000)
+    else:
+        timestamp = payload["timestamp"]
+        if (
+            isinstance(timestamp, bool)
+            or not isinstance(timestamp, int)
+            or timestamp < 0
+        ):
+            return _report_error(
+                "Le champ 'timestamp' doit être un entier positif ou nul (millisecondes Unix).",
+                "invalid_timestamp",
+                400,
+            )
+
+    report = Report(
+        message_hash=message_hash.lower(),
+        score=float(score),
+        reason=reason,
+        timestamp=timestamp,
+    )
+    report_id = current_app.extensions["report_storage"].save(report)
+
+    return _no_store(json_response({"ok": True, "id": report_id}, status=201))
 
 
 def _handle_http_exception(error: HTTPException) -> Response:
