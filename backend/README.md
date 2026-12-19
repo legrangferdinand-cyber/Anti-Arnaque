@@ -8,6 +8,7 @@ Backend de l'application AntiArnaque. Il expose l'API REST consommée par l'app 
 - **Cahier des charges** : `Cahier_des_charges_AntiArnaque.pdf` (racine du dépôt).
 - **Modèle IA** : [`../docs/MODELE_IA.md`](../docs/MODELE_IA.md).
 - **Intégration Firebase** : [`../docs/INTEGRATION_FIREBASE.md`](../docs/INTEGRATION_FIREBASE.md).
+- **Passation B/C** : [`../docs/HANDOFF_BACKEND_B_C.md`](../docs/HANDOFF_BACKEND_B_C.md) — interfaces à conserver et non-régression.
 
 > Les noms de routes et les champs JSON suivent le contrat Android existant (`/api/analyze`, `/api/reports`, `score` 0.0–1.0, etc.). Ne pas renommer sans mettre à jour le contrat et l'app.
 
