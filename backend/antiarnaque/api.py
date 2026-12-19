@@ -10,6 +10,7 @@ from flask import Blueprint, Flask, Response, current_app, jsonify, request
 from werkzeug.exceptions import HTTPException, MethodNotAllowed
 
 from .analyzer import active_engine_name, analyze_message
+from .conseils import get_conseils
 from .storage import Report
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
@@ -65,6 +66,12 @@ def error_response(
 
 def _no_store(response: Response) -> Response:
     response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+def _cache_public(response: Response, max_age: int = 3600) -> Response:
+    """En-tête de cache du contrat pour les contenus statiques publics."""
+    response.headers["Cache-Control"] = f"public, max-age={max_age}"
     return response
 
 
@@ -198,6 +205,12 @@ def create_report() -> Response:
     report_id = current_app.extensions["report_storage"].save(report)
 
     return _no_store(json_response({"ok": True, "id": report_id}, status=201))
+
+
+@api_bp.get("/conseils")
+def conseils() -> Response:
+    """Renvoie la liste versionnée des conseils de prévention."""
+    return _cache_public(json_response(get_conseils()))
 
 
 def _handle_http_exception(error: HTTPException) -> Response:
