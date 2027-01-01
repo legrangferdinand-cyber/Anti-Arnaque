@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dégradé premium bleu nuit (gauche -> droite) -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:startColor="#0B1B33"
+                android:centerColor="#183B5B"
+                android:endColor="#086B70"
+                android:type="linear" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+
+    <!-- Lignes décoratives fines et discrètes -->
+    <item android:gravity="top">
+        <shape android:shape="rectangle">
+            <size android:height="1dp" />
+            <solid android:color="#1AFFFFFF" />
+        </shape>
+    </item>
+    <item android:top="28dp" android:left="-40dp" android:right="120dp">
+        <shape android:shape="rectangle">
+            <size android:height="1dp" />
+            <solid android:color="#14FFFFFF" />
+        </shape>
+    </item>
+    <item android:top="64dp" android:left="80dp" android:right="-20dp">
+        <shape android:shape="rectangle">
+            <size android:height="1dp" />
+            <solid android:color="#10FFFFFF" />
+        </shape>
+    </item>
+    <item android:gravity="bottom">
+        <shape android:shape="rectangle">
+            <size android:height="1dp" />
+            <solid android:color="#14000000" />
+        </shape>
+    </item>
+</layer-list>

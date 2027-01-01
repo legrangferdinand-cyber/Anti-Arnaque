@@ -41,7 +41,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="État des signalements"
+                    android:text="@string/report_status_title"
                     style="@style/SectionTitle" />
 
                 <TextView
@@ -90,7 +90,7 @@
             android:layout_marginTop="16dp"
             android:drawablePadding="10dp"
             android:lineSpacingExtra="2dp"
-            android:text="Les signalements sont anonymisés (empreinte SHA-256). Aucun texte de SMS n'est transmis."
+            android:text="@string/report_privacy_note"
             android:textColor="@color/text_secondary"
             android:textSize="12sp"
             app:drawableStartCompat="@drawable/ic_lock_small"

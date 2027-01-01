@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Anti-Arnaque</string>
-    <string name="splash_app_name">anti-arnaque</string>
+    <string name="splash_app_name">Anti-Arnaque</string>
 
     <!-- Navigation -->
     <string name="nav_home">Accueil</string>
@@ -10,77 +10,106 @@
     <string name="nav_reports">Signalements</string>
     <string name="nav_tips">Conseils</string>
 
-    <!-- Écran d'accueil -->
+    <!-- Ecran d'accueil -->
     <string name="home_title">Bienvenue sur Anti-Arnaque</string>
-    <string name="home_slogan">Détecter les pièges, protéger les utilisateurs.</string>
-    <string name="home_intro">Anti-Arnaque vous aide à évaluer un SMS suspect : collez un message, obtenez un score de risque indicatif et des explications, puis consultez votre historique. Les résultats sont des aides à la décision, jamais des garanties.</string>
-    <string name="home_stats_title">Votre activité</string>
-    <string name="home_analyses_label">Analyses enregistrées</string>
-    <string name="home_last_label">Dernier résultat</string>
+    <string name="home_slogan">D\u00e9tecter les pi\u00e8ges, prot\u00e9ger les utilisateurs.</string>
+    <string name="home_intro">Anti-Arnaque vous aide \u00e0 \u00e9valuer un SMS suspect : collez un message, obtenez un score de risque indicatif et des explications, puis consultez votre historique. Les r\u00e9sultats sont des aides \u00e0 la d\u00e9cision, jamais des garanties.</string>
+    <string name="home_stats_title">Votre activit\u00e9</string>
+    <string name="home_analyses_label">Analyses enregistr\u00e9es</string>
+    <string name="home_last_label">Dernier r\u00e9sultat</string>
     <string name="home_pending_label">Signalements en attente</string>
     <string name="home_last_none">Aucune analyse</string>
-    <string name="home_last_format">%1$s — %2$d %%</string>
+    <string name="home_last_format">%1$s \u00b7 %2$d %%</string>
     <string name="home_actions_title">Que souhaitez-vous faire ?</string>
     <string name="home_action_analyze">Analyser un SMS</string>
     <string name="home_action_history">Consulter l\'historique</string>
     <string name="home_action_report">Signaler un message</string>
-    <string name="home_action_tips">Conseils de sécurité</string>
-    <string name="home_privacy_title">Vie privée</string>
-    <string name="home_privacy_note">L\'analyse est locale par défaut. Aucun texte n\'est envoyé à un serveur sans votre accord. Ne saisissez jamais votre PIN, votre mot de passe ou un code reçu par SMS.</string>
+    <string name="home_action_tips">Conseils de s\u00e9curit\u00e9</string>
+    <string name="home_privacy_title">Vie priv\u00e9e</string>
+    <string name="home_privacy_note">L\'analyse est locale par d\u00e9faut. Aucun texte n\'est envoy\u00e9 \u00e0 un serveur sans votre accord. Ne saisissez jamais votre PIN, votre mot de passe ou un code re\u00e7u par SMS.</string>
 
-    <!-- Écran d'analyse -->
+    <!-- Ecran d'analyse -->
     <string name="analyze_title">Analyser un SMS</string>
-    <string name="analyze_subtitle">Repérez les tentatives d\'arnaque en quelques secondes.</string>
-    <string name="hint_message">Collez le message suspect ici…</string>
+    <string name="analyze_subtitle">Rep\u00e9rez les tentatives d\'arnaque en quelques secondes.</string>
+    <string name="analyze_card_title">Message \u00e0 v\u00e9rifier</string>
+    <string name="analyze_card_subtitle">Collez le SMS re\u00e7u. L\'analyse reste locale par d\u00e9faut.</string>
+    <string name="hint_message">Collez le message suspect ici\u2026</string>
     <string name="button_analyze">Analyser le message</string>
     <string name="button_clear">Effacer</string>
-    <string name="privacy_note">Analyse locale par défaut. Votre message n\'est jamais envoyé sans votre accord.</string>
-    <string name="error_empty_message">Saisissez un message à analyser.</string>
+    <string name="privacy_note">Analyse locale par d\u00e9faut. Votre message n\'est jamais envoy\u00e9 sans votre accord.</string>
+    <string name="error_empty_message">Saisissez un message \u00e0 analyser.</string>
     <string name="error_short_message">Le message est trop court.</string>
-    <string name="error_analysis_failed">L\'analyse a échoué. Réessayez.</string>
-    <string name="result_title">Résultat de l\'analyse</string>
+    <string name="error_analysis_failed">L\'analyse a \u00e9chou\u00e9. R\u00e9essayez.</string>
+    <string name="result_title">R\u00e9sultat de l\'analyse</string>
     <string name="score_label">Score de risque</string>
     <string name="score_format">%d %%</string>
     <string name="level_label">Niveau de risque</string>
-    <string name="verdict_danger">⚠️ Message suspect — ne suivez aucune instruction.</string>
-    <string name="verdict_safe">✓ Aucun signe suspect majeur détecté.</string>
+    <string name="verdict_danger">\u26a0\ufe0f Message suspect \u2014 ne suivez aucune instruction.</string>
+    <string name="verdict_safe">\u2705 Aucun signe suspect majeur d\u00e9tect\u00e9.</string>
     <string name="reasons_title">Pourquoi ce score ?</string>
-    <string name="signals_title">Signaux détectés</string>
+    <string name="signals_title">Signaux d\u00e9tect\u00e9s</string>
     <string name="engine_format">Moteur : %1$s</string>
 
     <!-- Signalements -->
     <string name="report_button">Signaler ce message</string>
-    <string name="report_done">Signalé ✓</string>
+    <string name="report_done">Signal\u00e9 \u2713</string>
     <string name="report_dialog_title">Signaler ce message ?</string>
-    <string name="report_dialog_message">Seule une empreinte anonyme du message (SHA-256), le score et le motif seront transmis. Aucun texte brut ni donnée personnelle ne quitte votre téléphone.</string>
-    <string name="report_saved">Signalement enregistré localement.</string>
-    <string name="report_sent">Merci, signalement envoyé.</string>
-    <string name="report_no_endpoint">Aucun serveur configuré : signalement conservé localement.</string>
+    <string name="report_dialog_message">Seule une empreinte anonyme du message (SHA-256), le score et le motif seront transmis. Aucun texte brut ni donn\u00e9e personnelle ne quitte votre t\u00e9l\u00e9phone.</string>
+    <string name="report_saved">Signalement enregistr\u00e9 localement.</string>
+    <string name="report_sent">Merci, signalement envoy\u00e9.</string>
+    <string name="report_no_endpoint">Aucun serveur configur\u00e9 : signalement conserv\u00e9 localement.</string>
     <string name="report_title">Signalements collectifs</string>
-    <string name="report_intro">Les signalements anonymisés aident la communauté à repérer les campagnes de fraude. Vous pouvez les envoyer à un serveur Flask ou à une fonction Firebase.</string>
-    <string name="report_stats">Total : %1$d  •  Envoyés : %2$d  •  En attente : %3$d</string>
+    <string name="report_intro">Les signalements anonymis\u00e9s aident la communaut\u00e9 \u00e0 rep\u00e9rer les campagnes de fraude. Vous pouvez les envoyer \u00e0 un serveur Flask ou \u00e0 une fonction Firebase.</string>
+    <string name="report_stats">Total : %1$d  \u2022  Envoy\u00e9s : %2$d  \u2022  En attente : %3$d</string>
     <string name="report_endpoint">Serveur : %1$s</string>
-    <string name="report_endpoint_none">non configuré</string>
+    <string name="report_endpoint_none">non configur\u00e9</string>
     <string name="button_sync">Synchroniser les signalements</string>
-    <string name="report_sync_result">%1$d signalement(s) envoyé(s) sur %2$d en attente.</string>
+    <string name="report_sync_result">%1$d signalement(s) envoy\u00e9(s) sur %2$d en attente.</string>
     <string name="button_configure">Configurer le serveur</string>
     <string name="config_title">Configuration du backend</string>
-    <string name="config_message">Laissez vide pour utiliser uniquement l\'analyse heuristique locale. Exemple sur l\'émulateur : http://10.0.2.2:5000</string>
+    <string name="config_message">Laissez vide pour utiliser uniquement l\'analyse heuristique locale. Exemple sur l\'\u00e9mulateur : http://10.0.2.2:5000</string>
     <string name="config_api_hint">URL de l\'API d\'analyse (Flask)</string>
     <string name="config_report_hint">URL des signalements (optionnelle)</string>
-    <string name="config_saved">Configuration enregistrée.</string>
+    <string name="config_saved">Configuration enregistr\u00e9e.</string>
+    <string name="report_status_title">\u00c9tat des signalements</string>
+    <string name="report_privacy_note">Les signalements sont anonymis\u00e9s (empreinte SHA-256). Aucun texte de SMS n\'est transmis.</string>
+
+    <!-- Conseils -->
+    <string name="tips_title">Conseils de s\u00e9curit\u00e9</string>
+    <string name="tips_subtitle">Les bons r\u00e9flexes pour reconna\u00eetre une arnaque et prot\u00e9ger vos informations.</string>
+    <string-array name="security_tips">
+        <item>1. Ne communiquez jamais un code re\u00e7u par SMS, m\u00eame \u00e0 quelqu\'un qui pr\u00e9tend \u00eatre un agent.</item>
+        <item>2. M\u00e9fiez-vous des promesses de gain : si c\'est trop beau pour \u00eatre vrai, c\'est probablement une arnaque.</item>
+        <item>3. V\u00e9rifiez l\'exp\u00e9diteur et le num\u00e9ro, puis contactez l\'organisation par un canal officiel.</item>
+        <item>4. Ne cliquez pas sur les liens raccourcis re\u00e7us par SMS sans v\u00e9rifier leur destination.</item>
+        <item>5. Aucune banque ni service s\u00e9rieux ne demande votre mot de passe ou votre code PIN par message.</item>
+        <item>6. En cas de doute, ne payez pas et signalez le message \u00e0 votre op\u00e9rateur.</item>
+        <item>7. Si vous avez d\u00e9j\u00e0 communiqu\u00e9 des informations, changez vos codes et contactez votre banque imm\u00e9diatement.</item>
+    </string-array>
 
     <!-- Historique -->
     <string name="history_title">Historique des analyses</string>
+    <string name="history_subtitle">Vos analyses r\u00e9centes, stock\u00e9es sur cet appareil.</string>
     <string name="history_empty">Aucune analyse pour le moment.\nRevenez dans l\'onglet Analyser pour commencer.</string>
     <string name="clear_history_title">Effacer l\'historique ?</string>
-    <string name="clear_history_message">Toutes les analyses enregistrées sur cet appareil seront supprimées.</string>
+    <string name="clear_history_message">Toutes les analyses enregistr\u00e9es sur cet appareil seront supprim\u00e9es.</string>
     <string name="button_clear_history">Tout effacer</string>
-    <string name="detail_date">Analysé le %1$s</string>
+    <string name="detail_date">Analys\u00e9 le %1$s</string>
     <string name="delete">Supprimer</string>
     <string name="close">Fermer</string>
     <string name="cancel">Annuler</string>
     <string name="save">Enregistrer</string>
 
-    <!-- Conseils : écran volontairement vide, aucun texte affiché. -->
+    <!-- Splash -->
+    <string name="splash_tagline">D\u00e9tectez les SMS suspects</string>
+
+    <!-- Ecran de bienvenue -->
+    <string name="welcome_headline">Ensemble, disons STOP aux arnaques !</string>
+    <string name="welcome_image_desc">Protection num\u00e9rique</string>
+    <string name="welcome_title">Bienvenue dans Anti-Arnaque</string>
+    <string name="welcome_description">Nous sommes convaincus qu\'un monde num\u00e9rique plus s\u00fbr est possible. Avec Anti-Arnaque, d\u00e9tectez les messages frauduleux, identifiez les tentatives d\'escroquerie et prot\u00e9gez vos informations personnelles. Votre s\u00e9curit\u00e9 est notre engagement !</string>
+    <string name="welcome_start">COMMENCER</string>
+    <string name="welcome_footer">ANTI-ARNAQUE : LA S\u00c9CURIT\u00c9 AVANT TOUT</string>
+
+    <!-- Conseils : ecran volontairement vide, aucun texte affiche. -->
 </resources>
