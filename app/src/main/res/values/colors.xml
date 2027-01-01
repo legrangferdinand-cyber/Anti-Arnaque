@@ -3,7 +3,8 @@
     <!-- Brand palette -->
     <color name="primary">#142643</color>
     <color name="primary_dark">#0D1A30</color>
-    <color name="primary_mid">#1C3A5E</color>
+    <color name="primary_deep">#183B5B</color>
+    <color name="primary_mid">#183B5B</color>
     <color name="primary_light">#E9F2F8</color>
     <color name="secondary">#087F78</color>
     <color name="accent">#12BFAE</color>

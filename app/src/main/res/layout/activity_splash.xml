@@ -37,7 +37,7 @@
         android:layout_marginTop="10dp"
         android:fontFamily="sans-serif"
         android:letterSpacing="0.02"
-        android:text="Détectez les SMS suspects"
+        android:text="@string/splash_tagline"
         android:textColor="#D4E6EE"
         android:textSize="15sp" />
 

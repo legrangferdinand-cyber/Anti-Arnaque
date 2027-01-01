@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EAF2FF"
+    android:background="@color/background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -13,74 +13,64 @@
         android:gravity="center_horizontal"
         android:padding="24dp">
 
-        <!-- NOM DE L'APPLICATION -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Ensemble, disons STOP aux arnaques !"
-            android:textColor="#062653"
+            android:text="@string/welcome_headline"
+            android:textColor="@color/text_primary"
             android:textSize="28sp"
             android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
             android:layout_marginTop="35dp"/>
-
-        <!-- IMAGE DE PROTECTION -->
 
         <ImageView
             android:id="@+id/imageProtection"
             android:layout_width="match_parent"
             android:layout_height="250dp"
             android:layout_marginTop="30dp"
-            android:contentDescription="Protection numérique"
+            android:contentDescription="@string/welcome_image_desc"
             android:scaleType="fitCenter"
             android:src="@drawable/protection_phone" />
 
-        <!-- TITRE PRINCIPAL -->
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Bienvenue dans Anti-Arnaque"
-            android:textColor="#062653"
+            android:text="@string/welcome_title"
+            android:textColor="@color/text_primary"
             android:textSize="26sp"
             android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center"
             android:layout_marginTop="25dp"/>
 
-        <!-- DESCRIPTION -->
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Nous sommes convaincus qu'un monde numérique plus sûr est possible. Avec ANTI-ARNAQUE, détectez les messages frauduleux, identifiez les tentatives d'escroquerie et protégez vos informations personnelles. Votre sécurité est notre engagement !"
-            android:textColor="#52647C"
+            android:text="@string/welcome_description"
+            android:textColor="@color/text_secondary"
             android:textSize="16sp"
             android:gravity="center"
             android:lineSpacingExtra="6dp"
             android:layout_marginTop="20dp"/>
 
-        <!-- BOUTON COMMENCER -->
-
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCommencer"
+            style="@style/AppButton"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="COMMENCER"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:backgroundTint="#062653"
-            android:layout_marginTop="40dp"/>
-
-        <!-- SIGNATURE -->
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:minHeight="56dp"
+            android:text="@string/welcome_start" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="ANTI-ARNAQUE : LA SÉCURITÉ AVANT TOUT"
-            android:textColor="#008F83"
+            android:text="@string/welcome_footer"
+            android:textColor="@color/secondary"
             android:textSize="13sp"
             android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
             android:layout_marginTop="25dp"
             android:layout_marginBottom="30dp"/>
 
