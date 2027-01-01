@@ -7,7 +7,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,6 +23,7 @@ import com.antiarnaque.app.model.RiskLevel;
 import com.antiarnaque.app.report.ReportManager;
 import com.antiarnaque.app.util.AppExecutors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 /** Écran principal : coller un SMS, obtenir un score et une explication. */
 public final class AnalyzeFragment extends Fragment {
@@ -31,9 +31,10 @@ public final class AnalyzeFragment extends Fragment {
     private EditText messageInput;
     private Button analyzeButton;
     private Button clearButton;
-    private ProgressBar loading;
+    private View loading;
     private View resultCard;
     private TextView scoreValue;
+    private CircularProgressIndicator scoreProgress;
     private TextView levelValue;
     private TextView verdictValue;
     private TextView reasonsValue;
@@ -58,6 +59,7 @@ public final class AnalyzeFragment extends Fragment {
         loading = view.findViewById(R.id.progress_analyze);
         resultCard = view.findViewById(R.id.card_result);
         scoreValue = view.findViewById(R.id.text_score);
+        scoreProgress = view.findViewById(R.id.progress_score);
         levelValue = view.findViewById(R.id.text_level);
         verdictValue = view.findViewById(R.id.text_verdict);
         reasonsValue = view.findViewById(R.id.text_reasons);
@@ -113,20 +115,42 @@ public final class AnalyzeFragment extends Fragment {
 
         resultCard.setVisibility(View.VISIBLE);
         scoreValue.setText(getString(R.string.score_format, result.getScorePercent()));
+        if (scoreProgress != null) {
+            scoreProgress.setProgressCompat(result.getScorePercent(), true);
+        }
         levelValue.setText(result.getLevel().getLabel());
         verdictValue.setText(result.isSpam()
                 ? R.string.verdict_danger : R.string.verdict_safe);
 
         int color;
+        int badgeBg;
+        int verdictBg;
+        int trackColor;
         if (result.getLevel() == RiskLevel.ELEVE) {
             color = ContextCompat.getColor(requireContext(), R.color.risk_high);
+            badgeBg = R.drawable.bg_badge_high;
+            verdictBg = R.drawable.bg_verdict_high;
+            trackColor = ContextCompat.getColor(requireContext(), R.color.risk_high_bg);
         } else if (result.getLevel() == RiskLevel.MOYEN) {
             color = ContextCompat.getColor(requireContext(), R.color.risk_medium);
+            badgeBg = R.drawable.bg_badge_medium;
+            verdictBg = R.drawable.bg_verdict_medium;
+            trackColor = ContextCompat.getColor(requireContext(), R.color.risk_medium_bg);
         } else {
             color = ContextCompat.getColor(requireContext(), R.color.risk_low);
+            badgeBg = R.drawable.bg_badge_low;
+            verdictBg = R.drawable.bg_verdict_low;
+            trackColor = ContextCompat.getColor(requireContext(), R.color.risk_low_bg);
         }
-        levelValue.setTextColor(color);
         scoreValue.setTextColor(color);
+        levelValue.setTextColor(color);
+        levelValue.setBackgroundResource(badgeBg);
+        verdictValue.setBackgroundResource(verdictBg);
+        verdictValue.setTextColor(color);
+        if (scoreProgress != null) {
+            scoreProgress.setIndicatorColor(color);
+            scoreProgress.setTrackColor(trackColor);
+        }
 
         reasonsValue.setText(result.getReasonsText());
         signalsValue.setText(result.getSignalsText());

@@ -1,18 +1,39 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Palette extraite de l'image fournie : bleu marine, sarcelle, bleu clair, blanc cassé. -->
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#002251</color>
-    <color name="primary_dark">#00162F</color>
-    <color name="accent">#01908D</color>
-    <color name="background">#E2EEFE</color>
-    <color name="surface">#FAFAFE</color>
-    <color name="text_primary">#002251</color>
-    <color name="text_secondary">#4A6280</color>
+    <!-- Brand palette -->
+    <color name="primary">#142643</color>
+    <color name="primary_dark">#0D1A30</color>
+    <color name="primary_mid">#1C3A5E</color>
+    <color name="primary_light">#E9F2F8</color>
+    <color name="secondary">#087F78</color>
+    <color name="accent">#12BFAE</color>
+    <color name="accent_soft">#E6F8F6</color>
 
-    <!-- Niveaux de risque : teinte sarcelle pour faible, ambre pour moyen, rouge pour élevé. -->
-    <color name="risk_low">#01908D</color>
-    <color name="risk_medium">#B87400</color>
-    <color name="risk_high">#C2185B</color>
-    <color name="divider">#C7D8EF</color>
-    <color name="ic_launcher_background">#002251</color>
+    <!-- Surfaces -->
+    <color name="background">#F5F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#F8FAFC</color>
+    <color name="surface_tint">#F0F6FA</color>
+
+    <!-- Text -->
+    <color name="text_primary">#142643</color>
+    <color name="text_secondary">#65748A</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_on_dark_muted">#C9D9E8</color>
+
+    <!-- Risk -->
+    <color name="risk_low">#1E9D72</color>
+    <color name="risk_low_bg">#ECF8F3</color>
+    <color name="risk_medium">#D89A1A</color>
+    <color name="risk_medium_bg">#FFF8E8</color>
+    <color name="risk_high">#E05A5A</color>
+    <color name="risk_high_bg">#FDF0F0</color>
+
+    <!-- Misc -->
+    <color name="divider">#E6EBF2</color>
+    <color name="outline">#D8E2EC</color>
+    <color name="ic_launcher_background">#142643</color>
+    <color name="nav_indicator">#E3F3F2</color>
+    <color name="ripple_light">#1A12BFAE</color>
+    <color name="shadow">#1A142643</color>
 </resources>
