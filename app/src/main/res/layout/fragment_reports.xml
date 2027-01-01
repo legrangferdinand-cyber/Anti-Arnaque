@@ -1,25 +1,28 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/report_title"
-            style="@style/SectionTitle" />
+            style="@style/ScreenTitle" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingExtra="3dp"
             android:text="@string/report_intro"
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
@@ -27,49 +30,70 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp">
+            android:layout_marginTop="20dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="État des signalements"
+                    style="@style/SectionTitle" />
 
                 <TextView
                     android:id="@+id/text_report_stats"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_verdict_neutral"
+                    android:lineSpacingExtra="2dp"
+                    android:padding="16dp"
                     android:text="@string/report_stats"
-                    android:textSize="16sp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/text_endpoint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="14dp"
+                    android:lineSpacingExtra="2dp"
                     android:text="@string/report_endpoint"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_sync"
+                    style="@style/PrimaryButton"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/button_sync"
-                    style="@style/Widget.Material3.Button" />
+                    android:layout_marginTop="20dp"
+                    android:text="@string/button_sync" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_configure"
+                    style="@style/AppButton.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/button_configure"
-                    style="@style/Widget.Material3.Button.TonalButton" />
+                    android:layout_marginTop="10dp"
+                    android:text="@string/button_configure" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:drawablePadding="10dp"
+            android:lineSpacingExtra="2dp"
+            android:text="Les signalements sont anonymisés (empreinte SHA-256). Aucun texte de SMS n'est transmis."
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            app:drawableStartCompat="@drawable/ic_lock_small"
+            app:drawableTint="@color/text_secondary" />
     </LinearLayout>
 </ScrollView>

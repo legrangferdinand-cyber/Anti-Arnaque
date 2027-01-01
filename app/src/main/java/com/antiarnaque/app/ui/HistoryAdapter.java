@@ -60,15 +60,27 @@ public final class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.Vi
         holder.level.setText(entry.getLevel().getLabel());
 
         int color;
+        int badgeBg;
+        int dotBg;
         if (entry.getLevel() == RiskLevel.ELEVE) {
             color = ContextCompat.getColor(holder.itemView.getContext(), R.color.risk_high);
+            badgeBg = R.drawable.bg_badge_high;
+            dotBg = R.drawable.bg_dot_high;
         } else if (entry.getLevel() == RiskLevel.MOYEN) {
             color = ContextCompat.getColor(holder.itemView.getContext(), R.color.risk_medium);
+            badgeBg = R.drawable.bg_badge_medium;
+            dotBg = R.drawable.bg_dot_medium;
         } else {
             color = ContextCompat.getColor(holder.itemView.getContext(), R.color.risk_low);
+            badgeBg = R.drawable.bg_badge_low;
+            dotBg = R.drawable.bg_dot_low;
         }
         holder.score.setTextColor(color);
         holder.level.setTextColor(color);
+        holder.level.setBackgroundResource(badgeBg);
+        if (holder.dot != null) {
+            holder.dot.setBackgroundResource(dotBg);
+        }
 
         holder.itemView.setOnClickListener(v -> listener.onOpen(entry));
         holder.delete.setOnClickListener(v -> listener.onDelete(entry));
@@ -85,6 +97,7 @@ public final class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.Vi
         final TextView score;
         final TextView level;
         final ImageButton delete;
+        final View dot;
 
         ViewHolder(View view) {
             super(view);
@@ -93,6 +106,7 @@ public final class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.Vi
             score = view.findViewById(R.id.text_item_score);
             level = view.findViewById(R.id.text_item_level);
             delete = view.findViewById(R.id.button_delete);
+            dot = view.findViewById(R.id.view_risk_dot);
         }
     }
 }
