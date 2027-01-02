@@ -20,7 +20,7 @@ Backend de l'application AntiArnaque. Il expose l'API REST consommée par l'app 
 - [x] A3 — `POST /api/analyze` (validation stricte + moteur heuristique).
 - [x] A4 — `POST /api/reports` (validation stricte + stockage en mémoire).
 - [x] A5 — `GET /api/conseils` (contenu statique versionné).
-- [ ] B — Remplacer l'heuristique par le modèle TF-IDF + MultinomialNB (même contrat).
+- [x] B — Modèle TF-IDF + MultinomialNB (`tfidf+nnb`), entraînement, métriques et repli heuristique (même contrat).
 - [ ] C — Remplacer le stockage mémoire par Firestore (même contrat).
 
 ## Endpoints implémentés
@@ -33,7 +33,9 @@ Backend de l'application AntiArnaque. Il expose l'API REST consommée par l'app 
 | GET | `/api/conseils` | Liste versionnée de conseils de prévention | `public, max-age=3600` |
 
 Notes :
-- Moteur actuel : `heuristique` (indicatif, explicable). B fournira le modèle ML.
+- Moteur actuel : `tfidf+nnb` en mode `auto` si `models/spam_model.joblib` est présent,
+  sinon `heuristique` (indicatif, explicable, repli automatique). Voir le
+  [rapport d'évaluation B](../docs/RAPPORT_MODELE_B.md).
 - Signalements : stockés en mémoire (`InMemoryReportStorage`) via `app.extensions["report_storage"]`. C branchera Firestore derrière la même interface.
 - Aucun message brut n'est stocké ni journalisé. Les erreurs sont JSON (`error`, `code`, `details`).
 
@@ -83,6 +85,17 @@ Depuis l'émulateur Android : `http://10.0.2.2:5000`. Depuis un téléphone rée
 cd backend
 pytest -q
 ```
+
+## Entraînement du modèle (programmeur B)
+
+```bash
+cd backend
+python train_model.py        # télécharge UCI (CC BY 4.0), entraîne, exporte models/spam_model.joblib + metrics.json
+```
+
+Le script télécharge le corpus dans `backend/data/` (ignoré par Git) et vérifie
+son empreinte SHA-256. Les exemples français synthétiques sont dans
+`synthetic_examples.json`. Rapport complet : [`../docs/RAPPORT_MODELE_B.md`](../docs/RAPPORT_MODELE_B.md).
 
 ## Configuration (`.env`)
 
