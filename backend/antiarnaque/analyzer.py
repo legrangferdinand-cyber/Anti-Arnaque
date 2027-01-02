@@ -8,9 +8,48 @@ mémoire uniquement : il n'est ni stocké ni journalisé en clair.
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 ENGINE_NAME = "heuristique"
+
+
+# Nettoyage reproductible : les entités à risque sont remplacées par des
+# jetons lisibles plutôt que supprimées, pour préserver les signaux utiles.
+_URL_RE = re.compile(
+    r"(?:https?://|www\.)\S+|(?:\b[a-z0-9-]+\.)?(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly)\S*",
+    re.IGNORECASE,
+)
+_AMOUNT_RE = re.compile(
+    r"\b\d[\d\s.,]*\s*(?:fcfa|euros?|eur|usd|cdf|xof|€|\$)",
+    re.IGNORECASE,
+)
+_PHONE_RE = re.compile(r"(?:\+?\d[\d\s.\-()]{7,}\d)")
+_CODE_RE = re.compile(r"\b\d{4,8}\b")
+_SPACES_RE = re.compile(r"\s+")
+
+_PLACEHOLDER_LABELS = {
+    "__URL__": "lien ou adresse web",
+    "__MONTANT__": "montant d'argent",
+    "__CODE__": "code numérique",
+    "__NUMERO__": "numéro de téléphone",
+}
+
+
+def preprocess(text: str) -> str:
+    """Normalise un SMS sans effacer URL, montants, codes ou marqueurs d'urgence."""
+    normalized = unicodedata.normalize("NFKC", text)
+    normalized = "".join(
+        char if char.isprintable() or char in " \t\n\r" else " "
+        for char in normalized
+    )
+    cleaned = normalized.lower()
+    cleaned = _URL_RE.sub(" __URL__ ", cleaned)
+    cleaned = _AMOUNT_RE.sub(" __MONTANT__ ", cleaned)
+    cleaned = _PHONE_RE.sub(" __NUMERO__ ", cleaned)
+    cleaned = _CODE_RE.sub(" __CODE__ ", cleaned)
+    return _SPACES_RE.sub(" ", cleaned).strip()
+
 
 # Un score >= ce seuil classe le message comme spam.
 SPAM_THRESHOLD = 0.45
