@@ -12,6 +12,8 @@ import unicodedata
 from typing import Any
 
 ENGINE_NAME = "heuristique"
+# Nom du moteur ML produit par `backend/train_model.py` (branché en B3).
+ML_ENGINE_NAME = "tfidf+nnb"
 
 
 # Nettoyage reproductible : les entités à risque sont remplacées par des
