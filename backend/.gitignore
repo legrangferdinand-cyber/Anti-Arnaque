@@ -20,6 +20,8 @@ data/
 # Modèles / artefacts ML (à versionner seulement si validés)
 models/*.joblib
 models/*.pkl
+# Modèle validé par le programmeur B (reproductible via backend/train_model.py)
+!models/spam_model.joblib
 
 # Outils / tests
 .pytest_cache/

@@ -1,0 +1,267 @@
+{
+  "model": "tfidf+nnb",
+  "artifact": "backend/models/spam_model.joblib",
+  "dataset": {
+    "uci_samples": 5574,
+    "synthetic_fr_samples": 75,
+    "spam_prevalence_all": 0.1384
+  },
+  "selection": {
+    "alpha": 0.1,
+    "threshold": 0.203,
+    "validation_fbeta": 0.9303,
+    "alpha_comparison": [
+      {
+        "alpha": 0.1,
+        "threshold": 0.203,
+        "validation_fbeta": 0.9303,
+        "validation": {
+          "samples": 904,
+          "spam_prevalence": 0.1383,
+          "accuracy": 0.9812,
+          "precision_spam": 0.9355,
+          "recall_spam": 0.928,
+          "f1_spam": 0.9317,
+          "confusion_matrix": {
+            "tn_ham_correct": 771,
+            "fp_ham_as_spam": 8,
+            "fn_spam_as_ham": 9,
+            "tp_spam_correct": 116
+          },
+          "false_positive_rate": 0.0103,
+          "false_negative_rate": 0.072
+        }
+      },
+      {
+        "alpha": 0.3,
+        "threshold": 0.0797,
+        "validation_fbeta": 0.9213,
+        "validation": {
+          "samples": 904,
+          "spam_prevalence": 0.1383,
+          "accuracy": 0.9735,
+          "precision_spam": 0.8741,
+          "recall_spam": 0.944,
+          "f1_spam": 0.9077,
+          "confusion_matrix": {
+            "tn_ham_correct": 762,
+            "fp_ham_as_spam": 17,
+            "fn_spam_as_ham": 7,
+            "tp_spam_correct": 118
+          },
+          "false_positive_rate": 0.0218,
+          "false_negative_rate": 0.056
+        }
+      },
+      {
+        "alpha": 0.5,
+        "threshold": 0.1288,
+        "validation_fbeta": 0.912,
+        "validation": {
+          "samples": 904,
+          "spam_prevalence": 0.1383,
+          "accuracy": 0.9757,
+          "precision_spam": 0.912,
+          "recall_spam": 0.912,
+          "f1_spam": 0.912,
+          "confusion_matrix": {
+            "tn_ham_correct": 768,
+            "fp_ham_as_spam": 11,
+            "fn_spam_as_ham": 11,
+            "tp_spam_correct": 114
+          },
+          "false_positive_rate": 0.0141,
+          "false_negative_rate": 0.088
+        }
+      },
+      {
+        "alpha": 1.0,
+        "threshold": 0.1112,
+        "validation_fbeta": 0.9004,
+        "validation": {
+          "samples": 904,
+          "spam_prevalence": 0.1383,
+          "accuracy": 0.9735,
+          "precision_spam": 0.9106,
+          "recall_spam": 0.896,
+          "f1_spam": 0.9032,
+          "confusion_matrix": {
+            "tn_ham_correct": 768,
+            "fp_ham_as_spam": 11,
+            "fn_spam_as_ham": 13,
+            "tp_spam_correct": 112
+          },
+          "false_positive_rate": 0.0141,
+          "false_negative_rate": 0.104
+        }
+      }
+    ]
+  },
+  "test": {
+    "all": {
+      "samples": 1130,
+      "spam_prevalence": 0.1381,
+      "accuracy": 0.9867,
+      "precision_spam": 0.949,
+      "recall_spam": 0.9551,
+      "f1_spam": 0.9521,
+      "confusion_matrix": {
+        "tn_ham_correct": 966,
+        "fp_ham_as_spam": 8,
+        "fn_spam_as_ham": 7,
+        "tp_spam_correct": 149
+      },
+      "false_positive_rate": 0.0082,
+      "false_negative_rate": 0.0449
+    },
+    "by_source": {
+      "synthetique_fr": {
+        "samples": 17,
+        "spam_prevalence": 0.5882,
+        "accuracy": 0.8824,
+        "precision_spam": 0.8333,
+        "recall_spam": 1.0,
+        "f1_spam": 0.9091,
+        "confusion_matrix": {
+          "tn_ham_correct": 5,
+          "fp_ham_as_spam": 2,
+          "fn_spam_as_ham": 0,
+          "tp_spam_correct": 10
+        },
+        "false_positive_rate": 0.2857,
+        "false_negative_rate": 0.0
+      },
+      "uci": {
+        "samples": 1113,
+        "spam_prevalence": 0.1312,
+        "accuracy": 0.9883,
+        "precision_spam": 0.9586,
+        "recall_spam": 0.9521,
+        "f1_spam": 0.9553,
+        "confusion_matrix": {
+          "tn_ham_correct": 961,
+          "fp_ham_as_spam": 6,
+          "fn_spam_as_ham": 7,
+          "tp_spam_correct": 139
+        },
+        "false_positive_rate": 0.0062,
+        "false_negative_rate": 0.0479
+      }
+    },
+    "at_default_threshold_0_5": {
+      "samples": 1130,
+      "spam_prevalence": 0.1381,
+      "accuracy": 0.9894,
+      "precision_spam": 1.0,
+      "recall_spam": 0.9231,
+      "f1_spam": 0.96,
+      "confusion_matrix": {
+        "tn_ham_correct": 974,
+        "fp_ham_as_spam": 0,
+        "fn_spam_as_ham": 12,
+        "tp_spam_correct": 144
+      },
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0769
+    }
+  },
+  "false_negatives_spam_as_ham": [
+    {
+      "source": "uci",
+      "probability_spam": 0.119,
+      "top_terms": [
+        "phone",
+        "now?",
+        "wanna",
+        "chat",
+        "meet",
+        "call",
+        "__NUMERO__",
+        "here"
+      ]
+    },
+    {
+      "source": "uci",
+      "probability_spam": 0.0314,
+      "top_terms": [
+        "freemsg",
+        "there",
+        "darling",
+        "it's",
+        "been",
+        "week's",
+        "word",
+        "back!"
+      ]
+    },
+    {
+      "source": "uci",
+      "probability_spam": 0.0277,
+      "top_terms": [
+        "babe",
+        "4goten",
+        "bout",
+        "me?'",
+        "scammers",
+        "getting",
+        "smart..though",
+        "this"
+      ]
+    },
+    {
+      "source": "uci",
+      "probability_spam": 0.0208,
+      "top_terms": [
+        "0a$networks",
+        "allow",
+        "companies",
+        "bill",
+        "sms,",
+        "they",
+        "responsible",
+        "their"
+      ]
+    },
+    {
+      "source": "uci",
+      "probability_spam": 0.017,
+      "top_terms": [
+        "sale",
+        "arsenal",
+        "dartboard.",
+        "good",
+        "condition",
+        "doubles",
+        "trebles!"
+      ]
+    },
+    {
+      "source": "uci",
+      "probability_spam": 0.0043,
+      "top_terms": [
+        "romcapspam",
+        "everyone",
+        "around",
+        "should",
+        "responding",
+        "well",
+        "your",
+        "presence"
+      ]
+    },
+    {
+      "source": "uci",
+      "probability_spam": 0.0023,
+      "top_terms": [
+        "realize",
+        "that",
+        "about",
+        "years,",
+        "we'll",
+        "have",
+        "thousands",
+        "ladies"
+      ]
+    }
+  ]
+}
